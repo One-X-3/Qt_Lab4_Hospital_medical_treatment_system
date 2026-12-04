@@ -25,6 +25,7 @@ PatientEditView::PatientEditView(QWidget *parent, int index) :
         dataMapper->addMapping(ui->dbCreatedTimeStamp, tabModel->fieldIndex("CREATEDTIMESTAMP"));
 
         dataMapper->setCurrentIndex(index);
+
 }
 
 PatientEditView::~PatientEditView()
