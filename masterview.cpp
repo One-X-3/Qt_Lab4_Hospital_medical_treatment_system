@@ -9,8 +9,8 @@ MasterView::MasterView(QWidget *parent)
 {
     ui->setupUi(this);
 
-    this->setWindowFlag(Qt::FramelessWindowHint);
-    goLoginView();
+    this->setWindowFlag(Qt::FramelessWindowHint);  //隐藏窗口边框
+    goLoginView();  //默认上来就是登录界面
 
     IDatabase::getInstance();
 }
