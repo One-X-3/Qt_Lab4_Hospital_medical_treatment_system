@@ -3,5 +3,9 @@
         <file>img/back.png</file>
         <file>img/login.png</file>
         <file>img/logout.png</file>
+        <file>img/查找.png</file>
+        <file>img/删除.png</file>
+        <file>img/添加.png</file>
+        <file>img/修改.png</file>
     </qresource>
 </RCC>
