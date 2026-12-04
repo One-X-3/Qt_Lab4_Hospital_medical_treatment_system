@@ -3,7 +3,7 @@
 void IDatabase::ininDatabase()
 {
     database=QSqlDatabase::addDatabase("QSQLITE");
-    QString aFile="D:/Qt_projects/build-Lab4_Hospital_medical_treatment_system-Desktop_Qt_5_12_12_MinGW_64_bit-Debug/debug/Lab4.db";
+    QString aFile="D:/Qt_projects/Lab4.db";
     database.setDatabaseName(aFile);
 
     if(!database.open()){
@@ -25,9 +25,32 @@ bool IDatabase::initPatientModel()
     return true;
 }
 
+bool IDatabase::searchPatient(QString filter)
+{
+    patientTabModel->setFilter(filter);
+    return patientTabModel->select();
+}
+
+bool IDatabase::deleteCurrentPatient()
+{
+    QModelIndex curIndex = thePatientSelection->currentIndex();
+        patientTabModel->removeRow(curIndex.row());
+        patientTabModel->submitAll();
+        patientTabModel->select();
+}
+
+bool IDatabase::submitPatientEdit()
+{
+    return patientTabModel->submitAll();
+}
+
+void IDatabase::reverPatientEdit()
+{
+    patientTabModel->revertAll();
+}
+
 QString IDatabase::userLogin(QString userName, QString password)
 {
-//    return "loginOK";
     QSqlQuery query;
     query.prepare("select username,password from user where username = :USER");
     query.bindValue(":USER",userName);
